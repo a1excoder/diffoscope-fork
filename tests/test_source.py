@@ -273,7 +273,23 @@ def test_does_not_add_new_test_files():
 
     seen = set()
 
-    for x in glob.iglob(os.path.join(test_dir, '**'), recursive=True):
+    try:
+        git_top = subprocess.check_output(
+            ['git', 'rev-parse', '--show-toplevel'], encoding='utf-8'
+        ).rstrip('\n')
+        rel_ls_tree = (
+            subprocess.check_output(
+                'git ls-tree -z -r --name-only --full-name HEAD'.split()
+                + [test_dir]
+            )
+            .decode('utf-8')
+            .split('\x00')
+        )
+        ls_tree = (os.path.join(git_top, x) for x in rel_ls_tree)
+    except (FileNotFoundError, subprocess.SubprocessError):
+        ls_tree = glob.iglob(os.path.join(test_dir, '**'), recursive=True)
+
+    for x in ls_tree:
         if os.path.isdir(x):
             continue
 
