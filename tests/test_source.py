@@ -286,6 +286,11 @@ def test_does_not_add_new_test_files():
         ):
             continue
 
+        # Skip source files which are most likely not generated
+        fext = os.path.splitext(x)[1]
+        if fext in ['.c', 'cpp', '.h', '.hpp', '.sh', 'bash']:
+            continue
+
         seen.add(x)
 
     assert seen - ALLOWED_TEST_FILES - {''} == set()
