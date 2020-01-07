@@ -264,3 +264,35 @@ def ignore_readelf_errors_differences(
 def test_ignore_readelf_errors(ignore_readelf_errors_differences):
     expected_diff = get_data('ignore_readelf_errors_expected_diff')
     assert ignore_readelf_errors_differences[0].unified_diff == expected_diff
+
+
+disass1 = load_fixture(os.path.join("elf", "disass1.so"))
+disass2 = load_fixture(os.path.join("elf", "disass2.so"))
+
+
+@pytest.fixture
+def disass_diffs(disass1, disass2):
+    return disass1.compare(disass2).details
+
+
+@skip_unless_tools_exist('readelf', 'objdump')
+@skip_if_tool_version_is('readelf', readelf_version, '2.29')
+@skip_if_binutils_does_not_support_x86()
+def test_disass_discard_symbol_comment(disass_diffs):
+
+    # Where are we? Basic sanity check
+    assert ' --relocs' in disass_diffs[3].source1
+    # Make sure the ripple effect to filter exists in the first place
+    assert re.search(
+        r'^\+.* global_var ', disass_diffs[3].unified_diff, flags=re.MULTILINE
+    )
+
+    # Finally, make sure DISCARD_SYMBOL_COMMENT made the .text much
+    # smaller
+    real_code_diff = disass_diffs[7]
+    assert ' --disassemble' in real_code_diff.source1
+    assert ' --section=.text' in real_code_diff.source1
+
+    assert real_code_diff.unified_diff == get_data(
+        os.path.join('elf', 'disass_expected_code_diff')
+    )

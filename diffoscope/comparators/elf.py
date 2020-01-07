@@ -231,7 +231,14 @@ class ObjdumpSection(Command):
 
 
 class ObjdumpDisassembleSection(ObjdumpSection):
-    RE_SYMBOL_COMMENT = re.compile(
+    # Discard trailing symbol comments like for instance:
+    #  - ...  # 4020 <global_var@@Base+0x201c>
+    #  + ...  # 4020 <global_var@@Base+0x2020>
+    # Various ripple effect(s) can cause the global_var@@Base location
+    # to change differ even when the assembly code is 100% identical on
+    # the line.
+    # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=808207
+    DISCARD_SYMBOL_COMMENT = re.compile(
         rb'^( +[0-9a-f]+:[^#]+)# [0-9a-f]+ <[^>]+>$'
     )
 
@@ -244,7 +251,9 @@ class ObjdumpDisassembleSection(ObjdumpSection):
 
     def filter(self, line):
         line = super().filter(line)
-        return ObjdumpDisassembleSection.RE_SYMBOL_COMMENT.sub(r'\1', line)
+        return ObjdumpDisassembleSection.DISCARD_SYMBOL_COMMENT.sub(
+            r'\1', line
+        )
 
 
 class ObjdumpDisassembleSectionNoLineNumbers(ObjdumpDisassembleSection):

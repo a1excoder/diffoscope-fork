@@ -64,6 +64,8 @@ ALLOWED_TEST_FILES = {
     'devicetree2.dtb',
     'elfmix1.not_a',
     'elfmix2.a',
+    'elf/disass1.so',
+    'elf/disass2.so',
     'encrypted1.zip',
     'encrypted2.zip',
     'fuzzy-tar-in-tar1.tar',

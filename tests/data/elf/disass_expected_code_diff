@@ -1,0 +1,13 @@
+@@ -52,9 +52,10 @@
+     10f4:	e9 77 ff ff ff       	jmpq   1070 <__cxa_finalize@plt+0x40>
+ 
+ 00000000000010f9 <ret_global@@Base>:
+     10f9:	55                   	push   %rbp
+     10fa:	48 89 e5             	mov    %rsp,%rbp
+     10fd:	48 8b 05 dc 2e 00 00 	mov    0x2edc(%rip),%rax        
+     1104:	8b 00                	mov    (%rax),%eax
+-    1106:	5d                   	pop    %rbp
+-    1107:	c3                   	retq   
++    1106:	01 c0                	add    %eax,%eax
++    1108:	5d                   	pop    %rbp
++    1109:	c3                   	retq   
