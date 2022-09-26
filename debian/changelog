@@ -1,3 +1,9 @@
+diffoscope (221~bpo11+1) bullseye-backports; urgency=medium
+
+  * Rebuild for bullseye-backports.
+
+ -- Mattia Rizzolo <mattia@debian.org>  Mon, 26 Sep 2022 10:40:47 +0200
+
 diffoscope (221) unstable; urgency=medium
 
   * Don't crash if we can open a PDF file with PyPDF but cannot parse the
