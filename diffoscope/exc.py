@@ -49,6 +49,16 @@ class RequiredToolNotFound(Exception):
         return " ".join(x for x in xs if x)
 
 
+class RequiredToolExcluded(RequiredToolNotFound):
+    def get_comment(self, infix=""):
+        xs = [
+            "'{}' excluded by --exclude-command.".format(self.operation),
+            infix,
+        ]
+
+        return " ".join(x for x in xs if x)
+
+
 class ContainerExtractionError(Exception):
     def __init__(self, pathname, wrapped_exc):
         super().__init__()
