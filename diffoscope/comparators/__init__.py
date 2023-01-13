@@ -121,6 +121,8 @@ class ComparatorManager:
         ("berkeley_db.BerkeleyDBFile",),
         ("zst.ZstFile",),
         ("vmlinuz.VmlinuzFile",),
+        ("artprofile.ArtProfileFile",),
+        ("artprofile.ArtProfileMetadataFile",),
     )
 
     _singleton = {}

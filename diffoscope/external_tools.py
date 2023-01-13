@@ -191,6 +191,7 @@ EXTERNAL_TOOLS = {
         "arch": "binutils",
         "guix": "binutils",
     },
+    "repro-apk": {},
     "rpm2cpio": {
         "debian": "rpm2cpio",
         "arch": "rpmextract",
