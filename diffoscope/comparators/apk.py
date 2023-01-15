@@ -250,6 +250,14 @@ class ApkFile(ZipFileBase):
         differences = zipinfo_differences(self, other)
 
         try:
+            x = self.diff_zip_meta(other)
+            if x is not None:
+                differences.insert(0, x)
+        except RequiredToolNotFound as exc:  # noqa
+            # Don't require repro-apk
+            self.add_comment(exc.get_comment())
+
+        try:
             x = Difference.from_operation(Apksigner, self.path, other.path)
             if x is not None:
                 differences.insert(0, x)
@@ -273,6 +281,22 @@ class ApkFile(ZipFileBase):
                 differences.insert(0, x)
 
         return differences
+
+    @tool_required("repro-apk")
+    def diff_zip_meta(self, other):
+        cmd = ["repro-apk", "diff-zip-meta", "--", self.path, other.path]
+        p = subprocess.run(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        )
+        unified_diff = p.stdout.decode().split("\n", 2)[-1]
+        if not unified_diff:
+            return None
+        return Difference(
+            self.path,
+            other.path,
+            source="repro-apk diff-zip-meta {}",
+            unified_diff=unified_diff,
+        )
 
     def check_differences_before_signing_block(self, other):
         try:
