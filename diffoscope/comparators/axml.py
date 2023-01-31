@@ -25,10 +25,9 @@ from contextlib import contextmanager
 
 from diffoscope.tools import tool_required
 from diffoscope.difference import Difference
-from diffoscope.exc import RequiredToolNotFound
 
-from .utils.file import File
 from .utils.command import Command
+from .utils.file import File
 
 # The binary representation of this dummy Android XML file:
 # <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="1" android:versionName="1" android:compileSdkVersion="29" android:compileSdkVersionCodename="10.0.0" package="com.example" platformBuildVersionCode="29" platformBuildVersionName="10.0.0">
@@ -87,12 +86,6 @@ AXML = (
 )
 
 
-class AndroGuardAXML(Command):
-    @tool_required("androguard")
-    def cmdline(self):
-        return ["androguard", "axml", "--", self.path]
-
-
 class AXMLDumpWithAapt(Command):
     @tool_required("aapt2")
     def cmdline(self):
@@ -105,31 +98,14 @@ class AndroidBinaryXMLFile(File):
     FILE_TYPE_RE = re.compile(r"^Android binary XML\b")
     FILE_EXTENSION_SUFFIX = {".xml"}
 
+    @tool_required("aapt2")
     def compare_details(self, other, source=None):
-        try:
-            x = Difference.from_operation(
-                AndroGuardAXML, self.path, other.path
-            )
-            if x is not None:
-                return [x]
-        except RequiredToolNotFound as exc:  # noqa
-            # Don't require androguard
-            self.add_comment(exc.get_comment())
-
-        try:
-            with as_apk(self.path) as self_apk, as_apk(
-                other.path
-            ) as other_apk:
-                x = Difference.from_operation(
+        with as_apk(self.path) as self_apk, as_apk(other.path) as other_apk:
+            return [
+                Difference.from_operation(
                     AXMLDumpWithAapt, self_apk, other_apk
                 )
-                if x is not None:
-                    return [x]
-        except RequiredToolNotFound as exc:  # noqa
-            # Don't require aapt2
-            self.add_comment(exc.get_comment())
-
-        return []
+            ]
 
 
 @contextmanager
