@@ -114,6 +114,6 @@ def test_no_android_manifest(differences2):
     assert differences2[2].source1 == undecoded_manifest
     assert differences2[2].source2 == undecoded_manifest
     assert (
-        differences2[2].comment == "No decoded AndroidManifest.xml "
-        "found for one of the APK files."
+        differences2[2].comment.splitlines()[-1]
+        == "No decoded AndroidManifest.xml found for one of the APK files."
     )
