@@ -1,0 +1,30 @@
+@@ -1,16 +1,12 @@
+ profm version=002
+ num_dex_files=2
+ uncompressed_data_size=317
+-compressed_data_size=176
++compressed_data_size=178
+ profile_idx=0
+-  profile_key='classes3.dex'
+-  num_type_ids=4043
+-  num_class_ids=0
+-profile_idx=1
+   profile_key='classes.dex'
+   num_type_ids=7685
+   num_class_ids=137
+   class_id=8
+   class_id=10
+   class_id=14
+   class_id=16
+@@ -143,7 +139,11 @@
+   class_id=5176
+   class_id=5177
+   class_id=5188
+   class_id=5190
+   class_id=5192
+   class_id=5633
+   class_id=5927
++profile_idx=1
++  profile_key='classes3.dex'
++  num_type_ids=4043
++  num_class_ids=0
