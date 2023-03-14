@@ -1,3 +1,10 @@
+diffoscope (238~bpo11+1) bullseye-backports; urgency=medium
+
+  * Rebuild for bullseye-backports.
+  * Drop build-dep not available in bullseye-bpo (coreboot-utils, python3-pypdf)
+
+ -- Mattia Rizzolo <mattia@debian.org>  Tue, 14 Mar 2023 11:48:14 +0100
+
 diffoscope (238) unstable; urgency=medium
 
   * autopkgtest: fix tool name in the skippable list.
