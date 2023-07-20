@@ -44,7 +44,8 @@ def test_identification(gzip1):
 
 def test_fallback_recognizes(gzip3):
     # the below always-True assertion is just to document the fact that we
-    # should identify it correctly regardless of any bugs in file(1)
+    # should identify it correctly (due to FALLBACK_FILE_EXTENSION_SUFFIX and
+    # FALLBACK_FILE_TYPE_HEADER_PREFIX) regardless of any bugs in file(1)
     assert (
         "gzip" not in gzip3.magic_file_type or "gzip" in gzip3.magic_file_type
     )
