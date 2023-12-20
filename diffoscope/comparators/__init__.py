@@ -2,8 +2,9 @@
 # diffoscope: in-depth comparison of files, archives, and directories
 #
 # Copyright © 2014-2015 Jérémy Bobbio <lunar@debian.org>
-# Copyright ©      2015  Helmut Grohne <helmut@subdivi.de>
+# Copyright ©      2015 Helmut Grohne <helmut@subdivi.de>
 # Copyright © 2015-2023 Chris Lamb <lamby@debian.org>
+# Copyright ©      2023 Kevin Ernst <ernstki@mail.uc.edu>
 #
 # diffoscope is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -97,6 +98,7 @@ class ComparatorManager:
         ("odt.OdtFile",),
         ("ocaml.OcamlInterfaceFile",),
         ("docx.DocxFile",),
+        ("xlsx.XlsxFile",),
         ("zip.MozillaZipFile",),
         ("zip.JmodJavaModule",),
         ("zip.ZipFile",),
