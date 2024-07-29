@@ -2,6 +2,7 @@
 # diffoscope: in-depth comparison of files, archives, and directories
 #
 # Copyright © 2017-2020 Chris Lamb <lamby@debian.org>
+# Copyright © 2024 Mattia Rizzolo <mattia@debian.org>
 #
 # diffoscope is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -26,8 +27,20 @@ logger = logging.getLogger(__name__)
 
 
 def operation_excluded(operation):
+    return any((tool_excluded(operation), command_excluded(operation)))
+
+
+def tool_excluded(operation):
+    for y in Config().exclude_tools:
+        if y == operation.name:
+            logger.debug("Excluding command '%s' as the tool is excluded", y)
+            return True
+    return False
+
+
+def command_excluded(operation):
     for y in Config().exclude_commands:
-        if re.search(y, operation):
+        if re.search(y, operation.full_name()):
             logger.debug(
                 "Excluding command '%s' as it matches pattern '%s'",
                 operation,
