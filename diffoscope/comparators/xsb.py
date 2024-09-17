@@ -40,7 +40,7 @@ class XsbFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 Dumpxsb, self.path, other.path, source="dumpxsb"
             )
         ]

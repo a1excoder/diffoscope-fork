@@ -67,7 +67,7 @@ class DexFile(File):
 
     def compare_details(self, other, source=None):
         if tool_check_installed("dexdump"):
-            dexdump = Difference.from_operation(Dexdump, self.path, other.path)
+            dexdump = Difference.from_command(Dexdump, self.path, other.path)
             if dexdump is not None:
                 dexdump.add_comment(
                     "Ignoring differences in offsets to keep diff size reasonable."

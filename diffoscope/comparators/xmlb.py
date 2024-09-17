@@ -43,4 +43,4 @@ class XMLBFile(File):
         return file.file_header.startswith(XMLB_MAGIC)
 
     def compare_details(self, other, source=None):
-        return [Difference.from_operation(XbTool, self.path, other.path)]
+        return [Difference.from_command(XbTool, self.path, other.path)]

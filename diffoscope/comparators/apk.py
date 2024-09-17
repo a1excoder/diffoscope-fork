@@ -258,7 +258,7 @@ class ApkFile(ZipFileBase):
         differences = zipinfo_differences(self, other)
 
         try:
-            x = Difference.from_operation(Apksigner, self.path, other.path)
+            x = Difference.from_command(Apksigner, self.path, other.path)
             if x is not None:
                 differences.insert(0, x)
         except RequiredToolNotFound as exc:  # noqa

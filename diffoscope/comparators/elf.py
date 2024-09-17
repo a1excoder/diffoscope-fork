@@ -346,7 +346,7 @@ class ElfSection(File):
         return False
 
     def compare(self, other, source=None):
-        return Difference.from_operation(
+        return Difference.from_command(
             ReadElfSection, self.path, other.path, operation_args=[self._name]
         )
 
@@ -358,7 +358,7 @@ class ElfCodeSection(ElfSection):
         # only then fallback to a hexdump.
         diff = None
         try:
-            diff, excluded = Difference.from_operation_exc(
+            diff, excluded = Difference.from_command_exc(
                 ObjdumpDisassembleSection,
                 self.path,
                 other.path,
@@ -372,7 +372,7 @@ class ElfCodeSection(ElfSection):
             return diff
 
         try:
-            diff, excluded = Difference.from_operation_exc(
+            diff, excluded = Difference.from_command_exc(
                 ObjdumpDisassembleSectionNoLineNumbers,
                 self.path,
                 other.path,
@@ -389,7 +389,7 @@ class ElfCodeSection(ElfSection):
 
 class ElfStringSection(ElfSection):
     def compare(self, other, source=None):
-        return Difference.from_operation(
+        return Difference.from_command(
             ReadelfStringSection,
             self.path,
             other.path,
@@ -731,13 +731,13 @@ class ElfFile(File):
 
     def compare_details(self, other, source=None):
         differences = [
-            Difference.from_operation(
+            Difference.from_command(
                 x, self.path, other.path, ignore_returncodes={1}
             )
             for x in list(READELF_COMMANDS) + READELF_DEBUG_DUMP_COMMANDS
         ]
 
-        difference = Difference.from_operation(Strings, self.path, other.path)
+        difference = Difference.from_command(Strings, self.path, other.path)
         if difference:
             difference.check_for_ordering_differences()
         differences.append(difference)

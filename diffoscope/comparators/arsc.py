@@ -111,9 +111,7 @@ class ArscFile(File):
     def compare_details(self, other, source=None):
         with as_apk(self.path) as self_apk, as_apk(other.path) as other_apk:
             return [
-                Difference.from_operation(
-                    ArscDumpWithAapt, self_apk, other_apk
-                )
+                Difference.from_command(ArscDumpWithAapt, self_apk, other_apk)
             ]
 
 

@@ -173,7 +173,7 @@ def compare_binary_files(file1, file2, source=None):
         if source is None:
             source = [file1.name, file2.name]
 
-        return Difference.from_operation(
+        return Difference.from_command(
             Xxd,
             file1.path,
             file2.path,
