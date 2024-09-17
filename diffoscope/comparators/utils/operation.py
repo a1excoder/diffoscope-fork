@@ -24,13 +24,15 @@ logger = logging.getLogger(__name__)
 
 class Operation(metaclass=abc.ABCMeta):
     def __init__(self, path):
-        self.path = path
-        self.returncode = None
-        self.error_string = None
+        self._path = path
 
     @abc.abstractmethod
     def start(self):
         raise NotImplementedError()
+
+    @property
+    def path(self):
+        return self._path
 
     @abc.abstractproperty
     def name(self):
@@ -40,9 +42,9 @@ class Operation(metaclass=abc.ABCMeta):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def full_name(self, truncate=None):
+    def description(self, truncate=None):
         """
-        Full name of the operation, that will be used to call
+        Full description of the operation, that will be used to call
         command_excluded, e.g. "readelf --debug-dump=info"
         """
         raise NotImplementedError()
@@ -54,12 +56,27 @@ class Operation(metaclass=abc.ABCMeta):
     def terminate(self):
         pass
 
-    def should_show_error(self):
+    @property
+    def did_fail(self):
         """
-        Whether or not the operation resulted in an unexpected error which
-        should be displayed rather than output
+        Whether or not the operation resulted in an unexpected error
         """
         return False
+
+    @property
+    def error_string(self):
+        """
+        If did_fail, return a string describing the error
+        Typically, the content of stderr for Command instances
+        """
+        return ""
+
+    @property
+    def returncode(self):
+        """
+        In case of error, the code associated with it
+        """
+        return 0
 
     @abc.abstractproperty
     def output(self):

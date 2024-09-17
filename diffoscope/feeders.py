@@ -18,6 +18,7 @@
 # along with diffoscope.  If not, see <https://www.gnu.org/licenses/>.
 
 import re
+import signal
 import hashlib
 import logging
 import subprocess
@@ -125,9 +126,9 @@ def from_command(command):
             feeder = from_raw_reader(command.output, command.filter)
             end_nl = feeder(out_file)
 
-        if command.should_show_error():
+        if command.did_fail:
             # On error, default to displaying all lines of the error
-            output = command.error_string or ""
+            output = command.error_string
             if not output and command.output:
                 # ... but if we don't have, return the first line of the
                 # standard output.
@@ -137,7 +138,7 @@ def from_command(command):
                 )
             raise subprocess.CalledProcessError(
                 command.returncode,
-                [command.full_name()],
+                command.description().split(" "),
                 output=output.encode("utf-8"),
             )
         return end_nl

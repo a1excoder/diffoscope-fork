@@ -280,7 +280,7 @@ class Difference:
             else:
                 command = klass(path, *command_args)
                 feeder = feeders.from_command(command)
-                if command_excluded(command.full_name()):
+                if command_excluded(command.description()):
                     return None, None, True
                 command.start()
             return feeder, command, False
@@ -293,7 +293,7 @@ class Difference:
 
         if "source" not in kwargs:
             source_op = command1 or command2
-            kwargs["source"] = source_op.full_name(truncate=120)
+            kwargs["source"] = source_op.description(truncate=120)
 
         try:
             short = kwargs.pop("short", False)
@@ -329,22 +329,22 @@ class Difference:
             and command1.error_string
             and command2
             and command2.error_string
-            and command1.full_name() == command2.full_name()
+            and command1.description() == command2.description()
         ):
             # Output is the same, so don't repeat the output
             difference.add_comment(
-                "error from `{}`:".format(command1.full_name())
+                "error from `{}`:".format(command1.description())
             )
             difference.add_comment(command1.error_string)
         else:
             if command1 and command1.error_string:
                 difference.add_comment(
-                    "error from `{}` (a):".format(command1.full_name())
+                    "error from `{}` (a):".format(command1.description())
                 )
                 difference.add_comment(command1.error_string)
-            if command2 and command2.error_string:
+            if command2 and command2.stderr:
                 difference.add_comment(
-                    "error from `{}` (b):".format(command2.full_name())
+                    "error from `{}` (b):".format(command2.description())
                 )
                 difference.add_comment(command2.error_string)
 
