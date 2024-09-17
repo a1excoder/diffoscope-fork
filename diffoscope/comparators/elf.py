@@ -32,9 +32,9 @@ from diffoscope.difference import Difference
 from diffoscope.utils import format_class
 
 from .deb import DebFile, get_build_id_map
-from .decompile import DecompilableContainer
 from .utils.file import File
 from .utils.command import Command, our_check_output
+from .utils.container import Container
 
 DEBUG_SECTION_GROUPS = (
     "rawline",
@@ -441,7 +441,7 @@ def get_debug_link(path):
     return m.group(1)
 
 
-class ElfContainer(DecompilableContainer):
+class ElfContainer(Container):
     auto_diff_metadata = False
 
     SECTION_FLAG_MAPPING = {
@@ -679,16 +679,10 @@ class ElfContainer(DecompilableContainer):
         return
 
     def get_member_names(self):
-        decompiled_members = super().get_member_names()
-        return list(decompiled_members) + list(self._sections.keys())
+        return self._sections.keys()
 
     def get_member(self, member_name):
-        try:
-            return self._sections[member_name]
-        except KeyError:
-            # Raised when the member name is not one of ours, which means
-            # it was part of the decompiler's output (aka super)
-            return super().get_member(member_name)
+        return self._sections[member_name]
 
 
 class Strings(Command):
