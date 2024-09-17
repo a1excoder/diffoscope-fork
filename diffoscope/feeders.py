@@ -125,10 +125,12 @@ def from_command(command):
         with profile("command", command.cmdline()[0]):
             feeder = from_raw_reader(command.stdout, command.filter)
             end_nl = feeder(out_file)
+            if command.poll() is None:
+                command.terminate()
             returncode = command.wait()
         if returncode not in (0, -signal.SIGTERM):
             # On error, default to displaying all lines of standard output.
-            output = command.stderr
+            output = command.stderr.getvalue()
             if not output and command.stdout:
                 # ... but if we don't have, return the first line of the
                 # standard output.

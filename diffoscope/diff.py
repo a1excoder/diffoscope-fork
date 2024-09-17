@@ -81,11 +81,12 @@ class DiffParser:
         return self._success
 
     def parse(self):
-        for line in self._output.split(b"\n"):
-            self._action = self._action(line)
+        for line in self._output:
+            self._action = self._action(line.rstrip(b"\n"))
 
         self._action = None
         self._success = True
+        self._output.close()
 
     def read_headers(self, line):
         if not line:
@@ -183,10 +184,10 @@ def run_diff(fifo1, fifo2, end_nl_q1, end_nl_q2):
 
     logger.debug("Running %s", " ".join(cmd))
 
-    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     parser = DiffParser(p.stdout, end_nl_q1, end_nl_q2)
     parser.parse()
+    p.wait()
 
     logger.debug(
         "%s: returncode %d, parsed %s",

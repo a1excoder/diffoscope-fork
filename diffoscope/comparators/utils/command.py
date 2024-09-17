@@ -17,9 +17,13 @@
 # along with diffoscope.  If not, see <https://www.gnu.org/licenses/>.
 
 import abc
+import io
 import logging
 import re
+import shlex
 import subprocess
+import tempfile
+import threading
 
 from ...utils import format_cmdline
 
@@ -46,23 +50,32 @@ class Command(metaclass=abc.ABCMeta):
         # consider using a shell pipeline ("sh -ec $script") to implement what
         # you need, because that involves much less code - like it or not (I
         # don't) shell is still the most readable option for composing processes
-        self._process = subprocess.run(
+        self._process = subprocess.Popen(
             self.cmdline(),
+            shell=False,
             close_fds=True,
             env=self.env(),
-            input=self.input(),
             stdin=self._stdin,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
-
-        self.stderr = self._read_stderr()
+        self._stderr = io.BytesIO()
+        self._stderr_line_count = 0
+        self._stderr_reader = threading.Thread(target=self._read_stderr)
+        self._stderr_reader.daemon = True
+        self._stderr_reader.start()
 
     @property
     def path(self):
         return self._path
 
     def stdin(self):
+        if input := self.input():
+            stdin = tempfile.TemporaryFile()
+            stdin.write(input)
+            stdin.seek(0)
+            return stdin
+
         return None
 
     @abc.abstractmethod
@@ -81,12 +94,22 @@ class Command(metaclass=abc.ABCMeta):
         return line
 
     def poll(self):
-        pass
+        return self._process.poll()
 
     def terminate(self):
-        pass
+        return self._process.terminate()
 
     def wait(self):
+        self._stderr_reader.join()
+        returncode = self._process.wait()
+        logger.debug(
+            "%s returned (exit code: %d)",
+            " ".join([shlex.quote(x) for x in self.cmdline()]),
+            returncode,
+        )
+        if self._stdin:
+            self._stdin.close()
+
         val = self._process.returncode
 
         if val in self.VALID_RETURNCODES:
@@ -101,28 +124,32 @@ class Command(metaclass=abc.ABCMeta):
         if self.MASK_STDERR:
             return ""
 
-        buf = ""
-        lines = self._process.stderr.splitlines(True)
+        for line in iter(self._process.stderr.readline, b""):
+            self._stderr_line_count += 1
+            if self._stderr_line_count <= Command.MAX_STDERR_LINES:
+                self._stderr.write(line)
 
-        for index, line in enumerate(lines):
-            if index >= Command.MAX_STDERR_LINES:
-                break
-            buf += line.decode("utf-8", errors="replace")
-
-        if len(lines) > Command.MAX_STDERR_LINES:
-            buf += "[ truncated after {} lines; {} ignored ]\n".format(
-                Command.MAX_STDERR_LINES, len(lines) - Command.MAX_STDERR_LINES
+        if self._stderr_line_count > Command.MAX_STDERR_LINES:
+            self._stderr.write(
+                "[ truncated after {} lines; {} ignored ]\n".format(
+                    Command.MAX_STDERR_LINES,
+                    self._stderr_line_count - Command.MAX_STDERR_LINES,
+                ).encode("utf-8")
             )
 
-        return buf
+        self._process.stderr.close()
 
     @property
     def stderr_content(self):
-        return self.stderr
+        return self._stderr.getvalue().decode("utf-8", errors="replace")
+
+    @property
+    def stderr(self):
+        return self._stderr
 
     @property
     def stdout(self):
-        return self._process.stdout.splitlines(True)
+        return self._process.stdout
 
 
 def our_check_output(cmd, *args, **kwargs):
