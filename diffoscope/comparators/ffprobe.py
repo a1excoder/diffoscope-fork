@@ -34,7 +34,7 @@ class Ffprobe(Command):
         self.flag = False
 
     @property
-    def output(self):
+    def stdout(self):
         return self._process.stderr.splitlines(True)
 
     @tool_required("ffprobe")

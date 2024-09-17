@@ -280,7 +280,7 @@ class Difference:
             else:
                 command = klass(path, *command_args)
                 feeder = feeders.from_command(command)
-                if command_excluded(command.description()):
+                if command_excluded(command.shell_cmdline()):
                     return None, None, True
                 command.start()
             return feeder, command, False
@@ -292,8 +292,8 @@ class Difference:
             return None, True
 
         if "source" not in kwargs:
-            source_op = command1 or command2
-            kwargs["source"] = source_op.description(truncate=120)
+            source_cmd = command1 or command2
+            kwargs["source"] = source_cmd.shell_cmdline(truncate=120)
 
         try:
             short = kwargs.pop("short", False)
@@ -326,27 +326,27 @@ class Difference:
 
         if (
             command1
-            and command1.error_string
+            and command1.stderr
             and command2
-            and command2.error_string
-            and command1.description() == command2.description()
+            and command2.stderr
+            and command1.shell_cmdline() == command2.shell_cmdline()
         ):
             # Output is the same, so don't repeat the output
             difference.add_comment(
-                "error from `{}`:".format(command1.description())
+                "stderr from `{}`:".format(command1.shell_cmdline())
             )
-            difference.add_comment(command1.error_string)
+            difference.add_comment(command1.stderr)
         else:
-            if command1 and command1.error_string:
+            if command1 and command1.stderr:
                 difference.add_comment(
-                    "error from `{}` (a):".format(command1.description())
+                    "stderr from `{}` (a):".format(command1.shell_cmdline())
                 )
-                difference.add_comment(command1.error_string)
+                difference.add_comment(command1.stderr)
             if command2 and command2.stderr:
                 difference.add_comment(
-                    "error from `{}` (b):".format(command2.description())
+                    "stderr from `{}` (b):".format(command2.shell_cmdline())
                 )
-                difference.add_comment(command2.error_string)
+                difference.add_comment(command2.stderr)
 
         return difference, False
 
