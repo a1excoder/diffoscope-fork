@@ -86,6 +86,9 @@ class Command(metaclass=abc.ABCMeta):
     def terminate(self):
         pass
 
+    def wait(self):
+        return self._process.returncode
+
     def input(self):
         pass
 
