@@ -125,7 +125,7 @@ def from_command(command):
         with profile("command", command.cmdline()[0]):
             feeder = from_raw_reader(command.stdout, command.filter)
             end_nl = feeder(out_file)
-            returncode = command.returncode
+            returncode = command.wait()
         if returncode not in (0, -signal.SIGTERM):
             # On error, default to displaying all lines of standard output.
             output = command.stderr

@@ -87,7 +87,12 @@ class Command(metaclass=abc.ABCMeta):
         pass
 
     def wait(self):
-        return self._process.returncode
+        val = self._process.returncode
+
+        if val in self.VALID_RETURNCODES:
+            return 0
+
+        return val
 
     def input(self):
         pass
@@ -114,15 +119,6 @@ class Command(metaclass=abc.ABCMeta):
     @property
     def stderr_content(self):
         return self.stderr
-
-    @property
-    def returncode(self):
-        val = self._process.returncode
-
-        if val in self.VALID_RETURNCODES:
-            return 0
-
-        return val
 
     @property
     def stdout(self):
