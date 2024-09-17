@@ -109,7 +109,7 @@ class Iso9660File(File):
                         ISO9660Listing,
                         self.path,
                         other.path,
-                        operation_args=(x,),
+                        command_args=(x,),
                     )
                 )
             except subprocess.CalledProcessError:

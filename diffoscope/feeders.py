@@ -119,25 +119,25 @@ def from_text_reader(in_file, filter=None):
     return from_raw_reader(in_file, encoding_filter)
 
 
-def from_command(operation):
+def from_command(command):
     def feeder(out_file):
-        with profile("command", operation.name):
-            feeder = from_raw_reader(operation.output, operation.filter)
+        with profile("command", command.name):
+            feeder = from_raw_reader(command.output, command.filter)
             end_nl = feeder(out_file)
 
-        if operation.should_show_error():
+        if command.should_show_error():
             # On error, default to displaying all lines of the error
-            output = operation.error_string or ""
-            if not output and operation.output:
+            output = command.error_string or ""
+            if not output and command.output:
                 # ... but if we don't have, return the first line of the
                 # standard output.
                 output = "{}{}".format(
-                    operation.output[0].decode("utf-8", "ignore").strip(),
-                    "\n[…]" if len(operation.output) > 1 else "",
+                    command.output[0].decode("utf-8", "ignore").strip(),
+                    "\n[…]" if len(command.output) > 1 else "",
                 )
             raise subprocess.CalledProcessError(
-                operation.returncode,
-                [operation.full_name()],
+                command.returncode,
+                [command.full_name()],
                 output=output.encode("utf-8"),
             )
         return end_nl

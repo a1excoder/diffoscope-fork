@@ -21,24 +21,24 @@ from .tools import get_tool_name, get_package_provider
 
 
 class OutputParsingError(Exception):
-    def __init__(self, operation, object):
+    def __init__(self, command, object):
         super().__init__()
-        self.operation = operation
+        self.command = command
         self.object_class = object.__class__
 
 
 class RequiredToolNotFound(Exception):
-    def __init__(self, operation):
+    def __init__(self, command):
         super().__init__()
-        self.operation = get_tool_name(operation)
+        self.command = get_tool_name(command)
 
     def get_comment(self, infix=""):
         xs = [
-            "'{}' not available in path.".format(self.operation),
+            "'{}' not available in path.".format(self.command),
             infix,
         ]
 
-        x = get_package_provider(self.operation)
+        x = get_package_provider(self.command)
         if x:
             xs.append(
                 "Installing the '{}' package may produce better output.".format(
