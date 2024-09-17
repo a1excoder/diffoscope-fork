@@ -109,6 +109,10 @@ class Command(metaclass=abc.ABCMeta):
         return buf
 
     @property
+    def stderr_content(self):
+        return self.stderr
+
+    @property
     def returncode(self):
         val = self._process.returncode
 
