@@ -29,7 +29,6 @@ from diffoscope.difference import Difference
 from diffoscope.excludes import operation_excluded
 from diffoscope.tools import (
     tool_required,
-    tool_check_installed,
     python_module_missing,
 )
 
@@ -41,16 +40,10 @@ except:
 try:
     import r2pipe
 except:
-    python_module_missing("r2pipe")
     r2pipe = None
 
 
 logger = logging.getLogger(__name__)
-
-
-if not tool_check_installed("radare2"):
-    r2pipe = None
-    logger.debug("radare2 not found, disabling decompiler")
 
 
 class Decompile(Operation, metaclass=abc.ABCMeta):
@@ -106,11 +99,6 @@ class DecompileGhidra(Decompile):
             # Show errors on stdout so a failed decompilation for 1 function
             # doesn't stop the diff for the whole file
             self._stdout = "\n".join(ghidra_output["errors"])
-            logger.debug(
-                "r2ghidra decompiler error for %s: %s",
-                self.file.signature,
-                self._stdout,
-            )
 
     def name(self):
         return "r2ghidra"
@@ -287,9 +275,7 @@ def all_decompile_operations_are_excluded(file):
 class DecompilableContainer(Container):
     auto_diff_metadata = False
 
-    # Don't use @tool_required here so subclassing DecompilableContainer
-    # doesn't block the new subclass from doing its work if radare2
-    # isn't installed
+    @tool_required("radare2")
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         logger.debug("Creating DecompileContainer for %s", self.source.path)
@@ -298,9 +284,7 @@ class DecompilableContainer(Container):
 
         # Skip disassembly (and decompilation) if a dependency is missing
         # or if radare2 commands are excluded
-        if r2pipe is None or all_decompile_operations_are_excluded(
-            self.source
-        ):
+        if all_decompile_operations_are_excluded(self.source):
             return
 
         # Use "-2" flag to silence radare2 warnings
@@ -324,7 +308,6 @@ class DecompilableContainer(Container):
         for f in functions:
             func = AsmFunction(self, f)
             self._functions[func.signature] = func
-            logger.debug("Adding function %s", func.signature)
 
     def cleanup(self):
         self.r2.quit()
