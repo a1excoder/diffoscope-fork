@@ -280,7 +280,7 @@ class Difference:
             else:
                 operation = klass(path, *operation_args)
                 feeder = feeders.from_operation(operation)
-                if operation_excluded(operation.full_name()):
+                if operation_excluded(operation):
                     return None, None, True
                 operation.start()
             return feeder, operation, False

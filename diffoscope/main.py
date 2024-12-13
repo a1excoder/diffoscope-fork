@@ -5,6 +5,7 @@
 #
 # Copyright © 2014-2015 Jérémy Bobbio <lunar@debian.org>
 # Copyright © 2016-2023 Chris Lamb <lamby@debian.org>
+# Copyright © 2024 Mattia Rizzolo <mattia@debian.org>
 #
 # diffoscope is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -299,6 +300,17 @@ def create_parser():
         "caused by something represented elsewhere. Use this option to "
         "disable commands that use a lot of resources.",
     )
+    group3.add_argument(
+        "--exclude-tool",
+        dest="exclude_tools",
+        action="append",
+        default=[],
+        help="Exclude command with the specify command name.  Differently than"
+        " --exclude-command this matches only the executable name and does "
+        "simple string matching instead of regular expression.  You can't use "
+        "this to match on the command arguments.  Use this option to disable "
+        "commands that use a lot of resources.",
+    ),
     group3.add_argument(
         "--exclude-directory-metadata",
         choices=("auto", "yes", "no", "recursive"),
@@ -644,6 +656,7 @@ def configure(parsed_args):
 
     Config().excludes = parsed_args.excludes
     Config().exclude_commands = parsed_args.exclude_commands
+    Config().exclude_tools = parsed_args.exclude_tools
     Config().exclude_directory_metadata = (
         parsed_args.exclude_directory_metadata
     )

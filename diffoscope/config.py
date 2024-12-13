@@ -63,6 +63,7 @@ class Config:
         self.enforce_constraints = True
         self.excludes = ()
         self.exclude_commands = ()
+        self.exclude_tools = ()
         self.exclude_directory_metadata = "no"
         self.extended_filesystem_attributes = False
         self.compute_visual_diffs = False

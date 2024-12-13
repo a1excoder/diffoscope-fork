@@ -26,7 +26,7 @@ from .utils.operation import Operation
 from .utils.container import Container
 
 from diffoscope.difference import Difference
-from diffoscope.excludes import operation_excluded
+from diffoscope.excludes import command_excluded
 from diffoscope.tools import (
     tool_required,
     tool_check_installed,
@@ -278,7 +278,7 @@ class AsmFunction(File):
 def all_decompile_operations_are_excluded(file):
     for klass in AsmFunction.DECOMPILE_OPERATIONS:
         name = " ".join(klass(file).full_name())
-        if not operation_excluded(name):
+        if not command_excluded(name):
             return False
 
     return True
