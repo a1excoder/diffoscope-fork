@@ -17,6 +17,7 @@
 # along with diffoscope.  If not, see <https://www.gnu.org/licenses/>.
 
 import plistlib
+import re
 
 from diffoscope.tools import tool_required
 from diffoscope.difference import Difference
@@ -31,6 +32,21 @@ class OpenSSLPKCS7(Command):
         return ("openssl", "pkcs7", "-print", "-noout", "-in", self.path)
 
 
+class OpenSSLPKCS7DER(Command):
+    @tool_required("openssl")
+    def cmdline(self):
+        return (
+            "openssl",
+            "pkcs7",
+            "-print",
+            "-noout",
+            "-inform",
+            "DER",
+            "-in",
+            self.path,
+        )
+
+
 class Pkcs7File(File):
     DESCRIPTION = "Public Key Cryptography Standards (PKCS) files (version #7)"
     FILE_TYPE_HEADER_PREFIX = b"-----BEGIN PKCS7-----"[:16]
@@ -39,6 +55,23 @@ class Pkcs7File(File):
         return [
             Difference.from_operation(
                 OpenSSLPKCS7,
+                self.path,
+                other.path,
+                source="openssl pkcs7 -print",
+            )
+        ]
+
+
+class Pkcs7DERFile(File):
+    DESCRIPTION = "Public Key Cryptography Standards (PKCS) files (version #7), DER encoded"
+    FILE_TYPE_HEADER_PREFIX = b"\x30\x82"
+    FILE_TYPE_RE = re.compile(r"^DER Encoded PKCS#7\b")
+    FILE_EXTENSION_SUFFIX = {".RSA", ".DSA", ".EC"}
+
+    def compare_details(self, other, source=None):
+        return [
+            Difference.from_operation(
+                OpenSSLPKCS7DER,
                 self.path,
                 other.path,
                 source="openssl pkcs7 -print",

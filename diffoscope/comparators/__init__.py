@@ -53,6 +53,7 @@ class ComparatorManager:
         ("xml.XMLFile",),
         ("xmlb.XMLBFile",),
         ("openssl.Pkcs7File",),
+        ("openssl.Pkcs7DERFile",),
         ("openssl.MobileProvisionFile",),
         ("html.HtmlFile",),
         ("text.TextFile",),
