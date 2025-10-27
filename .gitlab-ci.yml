@@ -79,6 +79,9 @@ deploy-devel:
 
 deploy-tag:
   extends: .deploy
+  id_tokens:
+    PYPI_ID_TOKEN:
+      aud: pypi
   only:
     - /^[0-9]+$/
 
@@ -87,3 +90,8 @@ deploy-tag:
     - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG"
     - docker tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" "$CI_REGISTRY_IMAGE:latest"
     - docker push "$CI_REGISTRY_IMAGE"
+
+    - apt-get -q -y install --no-install-recommends twine
+    - python3 setup.py sdist
+    - twine check dist/*
+    - twine upload dist/*
