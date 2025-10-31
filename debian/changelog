@@ -1,8 +1,11 @@
-diffoscope (307) UNRELEASED; urgency=medium
+diffoscope (307) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  * Attempt to fix compatability with LLVM 21.
+    (Closes: reproducible-builds/diffoscope#419)
+  * Update copyright years.
+  * Update CI to try and deploy to PyPI upon tagging a release.
 
- -- Chris Lamb <lamby@debian.org>  Sun, 07 Sep 2025 15:35:01 -0700
+ -- Chris Lamb <lamby@debian.org>  Fri, 31 Oct 2025 10:51:59 -0700
 
 diffoscope (306) unstable; urgency=medium
 
