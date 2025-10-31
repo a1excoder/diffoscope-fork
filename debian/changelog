@@ -1,3 +1,9 @@
+diffoscope (308) UNRELEASED; urgency=medium
+
+  * WIP (generated upon release).
+
+ -- Chris Lamb <lamby@debian.org>  Fri, 31 Oct 2025 10:54:09 -0700
+
 diffoscope (307) unstable; urgency=medium
 
   * Attempt to fix compatability with LLVM 21.
