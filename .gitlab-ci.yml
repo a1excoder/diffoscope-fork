@@ -79,18 +79,22 @@ deploy-devel:
 
 deploy-tag:
   extends: .deploy
-  id_tokens:
-    PYPI_ID_TOKEN:
-      aud: pypi
   only:
     - /^[0-9]+$/
-
   script:
     - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" .
     - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG"
     - docker tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG" "$CI_REGISTRY_IMAGE:latest"
     - docker push "$CI_REGISTRY_IMAGE"
 
+deploy-pypi:
+  image: debian:unstable
+  id_tokens:
+    PYPI_ID_TOKEN:
+      aud: pypi
+  only:
+    - /^[0-9]+$/
+  script:
     - apt-get -q -y install --no-install-recommends twine
     - python3 setup.py sdist
     - twine check dist/*
