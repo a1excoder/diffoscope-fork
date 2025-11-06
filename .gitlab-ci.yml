@@ -95,6 +95,7 @@ deploy-pypi:
   only:
     - /^[0-9]+$/
   script:
+    - apt-get -q update
     - apt-get -q -y install --no-install-recommends twine
     - python3 setup.py sdist
     - twine check dist/*
