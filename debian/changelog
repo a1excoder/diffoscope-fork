@@ -1,8 +1,12 @@
-diffoscope (308) UNRELEASED; urgency=medium
+diffoscope (308) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Attempt to fix automatic deployment to PyPi:
+    - Separate out deploy-tag and deploy-pypi into different stages, and base
+      the latter on debian:unstable.
+    - Call apt-get update prior to attempting installing twine.
 
- -- Chris Lamb <lamby@debian.org>  Fri, 31 Oct 2025 10:54:09 -0700
+ -- Chris Lamb <lamby@debian.org>  Fri, 07 Nov 2025 10:09:32 -0800
 
 diffoscope (307) unstable; urgency=medium
 
