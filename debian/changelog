@@ -1,3 +1,9 @@
+diffoscope (310) UNRELEASED; urgency=medium
+
+  * WIP (generated upon release).
+
+ -- Chris Lamb <lamby@debian.org>  Fri, 14 Nov 2025 09:51:11 -0800
+
 diffoscope (309) unstable; urgency=medium
 
   [ Chris Lamb ]
