@@ -1,7 +1,7 @@
 #
 # diffoscope: in-depth comparison of files, archives, and directories
 #
-# Copyright © 2017-2025 Chris Lamb <lamby@debian.org>
+# Copyright © 2017-2026 Chris Lamb <lamby@debian.org>
 # Copyright © 2021 Jean-Romain Garnier <salsa@jean-romain.com>
 #
 # diffoscope is free software: you can redistribute it and/or modify
