@@ -1,8 +1,10 @@
-diffoscope (310) UNRELEASED; urgency=medium
+diffoscope (310) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Reference the Debian 'ocaml' package instead of 'ocaml-nox'.
+    (Closes: #1125094)
 
- -- Chris Lamb <lamby@debian.org>  Fri, 14 Nov 2025 09:51:11 -0800
+ -- Chris Lamb <lamby@debian.org>  Fri, 09 Jan 2026 12:04:10 -0800
 
 diffoscope (309) unstable; urgency=medium
 
