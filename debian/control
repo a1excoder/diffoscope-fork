@@ -1,6 +1,5 @@
 Source: diffoscope
 Section: devel
-Priority: optional
 Maintainer: Reproducible builds folks <reproducible-builds@lists.alioth.debian.org>
 Uploaders:
  Chris Lamb <lamby@debian.org>,
