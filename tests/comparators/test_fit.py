@@ -112,7 +112,7 @@ def nested_differences(uboot_fit1, uboot_fit2):
     return uboot_fit1.compare(uboot_fit2).details[1].details
 
 
-@skip_unless_tool_is_at_least("dumpimage", dumpimage_version, "2021.01")
+@skip_unless_tool_is_at_least("dumpimage", dumpimage_version, "2026.01")
 @skip_unless_tools_exist("fdtdump")
 def test_file_differences(differences):
     assert_diff(differences[0], "fit_expected_diff")

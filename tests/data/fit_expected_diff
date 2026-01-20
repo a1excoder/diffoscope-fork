@@ -16,3 +16,4 @@
    Description:  unavailable
    Kernel:       unavailable
    Init Ramdisk: ramdisk-1
+   Loadables:    ramdisk-1
