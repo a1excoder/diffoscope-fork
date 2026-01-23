@@ -1,8 +1,13 @@
-diffoscope (311) UNRELEASED; urgency=medium
+diffoscope (311) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Fix test compatibility with u-boot-tools 2026-01. Thanks, Jelle!
+  * Bump Standards-Version to 4.7.3.
+  * Drop implied "Priority: optional" from debian/control.
+  * Also drop implied "Rules-Requires-Root: no" entry in debian/control.
+  * Update copyright years.
 
- -- Chris Lamb <lamby@debian.org>  Fri, 09 Jan 2026 12:05:44 -0800
+ -- Chris Lamb <lamby@debian.org>  Fri, 23 Jan 2026 09:38:10 -0800
 
 diffoscope (310) unstable; urgency=medium
 
