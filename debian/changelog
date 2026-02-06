@@ -1,8 +1,9 @@
-diffoscope (312) UNRELEASED; urgency=medium
+diffoscope (312) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Jelle van der Waa ]
+  * Adjust u-boot-tools/fit diff to match new lines.
 
- -- Chris Lamb <lamby@debian.org>  Fri, 23 Jan 2026 09:39:04 -0800
+ -- Chris Lamb <lamby@debian.org>  Fri, 06 Feb 2026 08:53:34 -0800
 
 diffoscope (311) unstable; urgency=medium
 
