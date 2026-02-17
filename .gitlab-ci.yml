@@ -99,4 +99,4 @@ deploy-pypi:
     - apt-get -q -y install --no-install-recommends twine python3-setuptools
     - python3 setup.py sdist
     - twine check dist/*
-    - twine upload dist/*
+    - twine upload dist/* || true
