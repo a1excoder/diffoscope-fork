@@ -125,7 +125,7 @@ class PgpFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 Pgpdump, self.path, other.path, source="pgpdump"
             )
         ]
@@ -142,7 +142,7 @@ class PgpSignature(TextFile):
         # ... but attach pgpdump of output
         difference.add_details(
             [
-                Difference.from_operation(
+                Difference.from_command(
                     Pgpdump, self.path, other.path, source="pgpdump"
                 )
             ]
@@ -151,7 +151,7 @@ class PgpSignature(TextFile):
         # ... as well as gpg --list-packets
         difference.add_details(
             [
-                Difference.from_operation(
+                Difference.from_command(
                     GpgListPackets,
                     self.path,
                     other.path,

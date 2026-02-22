@@ -131,8 +131,8 @@ def zipinfo_differences(file, other):
 
     # We need to run both "zipinfo" and "zipinfo -v" in all code paths, so just
     # run them both first.
-    zipinfo = Difference.from_operation(Zipinfo, file.path, other.path)
-    verbose = Difference.from_operation(ZipinfoVerbose, file.path, other.path)
+    zipinfo = Difference.from_command(Zipinfo, file.path, other.path)
+    verbose = Difference.from_command(ZipinfoVerbose, file.path, other.path)
 
     # First try and prefer "zipinfo"...
     if zipinfo is not None:
@@ -154,7 +154,7 @@ def zipinfo_differences(file, other):
         return [verbose]
 
     # ... and, finally, "bsdtar -tvz"
-    bsdtar = Difference.from_operation(BsdtarVerbose, file.path, other.path)
+    bsdtar = Difference.from_command(BsdtarVerbose, file.path, other.path)
     if bsdtar is not None:
         return [bsdtar]
 
@@ -305,7 +305,7 @@ class ZipFile(ZipFileBase):
         for op in (Zipnote, Zipdetails):
             try:
                 differences.append(
-                    Difference.from_operation(op, self.path, other.path)
+                    Difference.from_command(op, self.path, other.path)
                 )
             except RequiredToolNotFound:  # noqa
                 pass

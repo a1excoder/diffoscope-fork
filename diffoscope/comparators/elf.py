@@ -32,9 +32,9 @@ from diffoscope.difference import Difference
 from diffoscope.utils import format_class
 
 from .deb import DebFile, get_build_id_map
-from .decompile import DecompilableContainer
 from .utils.file import File
 from .utils.command import Command, our_check_output
+from .utils.container import Container
 
 DEBUG_SECTION_GROUPS = (
     "rawline",
@@ -343,8 +343,8 @@ class ElfSection(File):
         return False
 
     def compare(self, other, source=None):
-        return Difference.from_operation(
-            ReadElfSection, self.path, other.path, operation_args=[self._name]
+        return Difference.from_command(
+            ReadElfSection, self.path, other.path, command_args=[self._name]
         )
 
 
@@ -355,11 +355,11 @@ class ElfCodeSection(ElfSection):
         # only then fallback to a hexdump.
         diff = None
         try:
-            diff, excluded = Difference.from_operation_exc(
+            diff, excluded = Difference.from_command_exc(
                 ObjdumpDisassembleSection,
                 self.path,
                 other.path,
-                operation_args=[self._name],
+                command_args=[self._name],
             )
         except subprocess.CalledProcessError as e:
             # eg. When failing to disassemble a different architecture.
@@ -369,11 +369,11 @@ class ElfCodeSection(ElfSection):
             return diff
 
         try:
-            diff, excluded = Difference.from_operation_exc(
+            diff, excluded = Difference.from_command_exc(
                 ObjdumpDisassembleSectionNoLineNumbers,
                 self.path,
                 other.path,
-                operation_args=[self._name],
+                command_args=[self._name],
             )
         except subprocess.CalledProcessError as e:
             logger.error(e)
@@ -386,11 +386,11 @@ class ElfCodeSection(ElfSection):
 
 class ElfStringSection(ElfSection):
     def compare(self, other, source=None):
-        return Difference.from_operation(
+        return Difference.from_command(
             ReadelfStringSection,
             self.path,
             other.path,
-            operation_args=[self._name],
+            command_args=[self._name],
         )
 
 
@@ -438,7 +438,7 @@ def get_debug_link(path):
     return m.group(1)
 
 
-class ElfContainer(DecompilableContainer):
+class ElfContainer(Container):
     auto_diff_metadata = False
 
     SECTION_FLAG_MAPPING = {
@@ -679,16 +679,10 @@ class ElfContainer(DecompilableContainer):
         return
 
     def get_member_names(self):
-        decompiled_members = super().get_member_names()
-        return list(decompiled_members) + list(self._sections.keys())
+        return self._sections.keys()
 
     def get_member(self, member_name):
-        try:
-            return self._sections[member_name]
-        except KeyError:
-            # Raised when the member name is not one of ours, which means
-            # it was part of the decompiler's output (aka super)
-            return super().get_member(member_name)
+        return self._sections[member_name]
 
 
 class Strings(Command):
@@ -737,13 +731,13 @@ class ElfFile(File):
 
     def compare_details(self, other, source=None):
         differences = [
-            Difference.from_operation(
+            Difference.from_command(
                 x, self.path, other.path, ignore_returncodes={1}
             )
             for x in list(READELF_COMMANDS) + READELF_DEBUG_DUMP_COMMANDS
         ]
 
-        difference = Difference.from_operation(Strings, self.path, other.path)
+        difference = Difference.from_command(Strings, self.path, other.path)
         if difference:
             difference.check_for_ordering_differences()
         differences.append(difference)

@@ -81,7 +81,7 @@ class XzFile(File):
 
         # Append xz --list *after* showing any container differences.
         if difference and not difference.details and isinstance(other, XzFile):
-            xz_list = Difference.from_operation(
+            xz_list = Difference.from_command(
                 XZList, self.path, other.path, source="xz --list"
             )
             if xz_list:

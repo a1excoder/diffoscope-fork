@@ -97,7 +97,7 @@ class ClassFile(File):
 
         for decompiler in self.decompilers:
             try:
-                single_diff = Difference.from_operation(
+                single_diff = Difference.from_command(
                     decompiler, self.path, other.path
                 )
                 if single_diff:

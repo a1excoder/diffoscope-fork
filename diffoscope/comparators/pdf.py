@@ -96,14 +96,12 @@ class PdfFile(File):
     def compare_details(self, other, source=None):
         xs = []
 
-        xs.append(Difference.from_operation(Pdftotext, self.path, other.path))
+        xs.append(Difference.from_command(Pdftotext, self.path, other.path))
 
         # Include verbose dumppdf output unless we won't see any differences
         # without it.
         if not any(xs):
-            xs.append(
-                Difference.from_operation(Dumppdf, self.path, other.path)
-            )
+            xs.append(Difference.from_command(Dumppdf, self.path, other.path))
 
         # Always preppend metadata differences
         xs[:0] = self.gen_metadata_differences(other)

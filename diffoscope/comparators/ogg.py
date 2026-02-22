@@ -37,7 +37,7 @@ class OggFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 OggDump, self.path, other.path, source="oggDump"
             )
         ]

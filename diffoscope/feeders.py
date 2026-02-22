@@ -18,6 +18,7 @@
 # along with diffoscope.  If not, see <https://www.gnu.org/licenses/>.
 
 import re
+import signal
 import hashlib
 import logging
 import subprocess
@@ -119,26 +120,26 @@ def from_text_reader(in_file, filter=None):
     return from_raw_reader(in_file, encoding_filter)
 
 
-def from_operation(operation):
+def from_command(command):
     def feeder(out_file):
-        with profile("command", operation.name):
-            feeder = from_raw_reader(operation.output, operation.filter)
+        with profile("command", command.cmdline()[0]):
+            feeder = from_raw_reader(command.stdout, command.filter)
             end_nl = feeder(out_file)
-
-        if operation.should_show_error():
-            # On error, default to displaying all lines of the error
-            output = operation.error_string or ""
-            if not output and operation.output:
+            if command.poll() is None:
+                command.terminate()
+            returncode = command.wait()
+        if returncode not in (0, -signal.SIGTERM):
+            # On error, default to displaying all lines of standard output.
+            output = command.stderr.getvalue()
+            if not output and command.stdout:
                 # ... but if we don't have, return the first line of the
                 # standard output.
                 output = "{}{}".format(
-                    operation.output[0].decode("utf-8", "ignore").strip(),
-                    "\n[…]" if len(operation.output) > 1 else "",
+                    command.stdout[0].decode("utf-8", "ignore").strip(),
+                    "\n[…]" if len(command.stdout) > 1 else "",
                 )
             raise subprocess.CalledProcessError(
-                operation.returncode,
-                [operation.full_name()],
-                output=output.encode("utf-8"),
+                returncode, command.cmdline(), output=output.encode("utf-8")
             )
         return end_nl
 

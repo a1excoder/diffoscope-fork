@@ -53,7 +53,7 @@ class OdtFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 Odt2txt, self.path, other.path, source="odt2txt"
             )
         ]

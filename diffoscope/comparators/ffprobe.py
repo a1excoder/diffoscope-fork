@@ -34,7 +34,7 @@ class Ffprobe(Command):
         self.flag = False
 
     @property
-    def output(self):
+    def stdout(self):
         return self._process.stderr.splitlines(True)
 
     @tool_required("ffprobe")
@@ -55,7 +55,7 @@ class FfprobeFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 Ffprobe, self.path, other.path, source="ffprobe"
             )
         ]

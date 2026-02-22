@@ -45,7 +45,7 @@ class HtmlFile(TextFile):
 
         # Show text-only differences as a sub-diff.
         try:
-            text = Difference.from_operation(Htmltotext, self.path, other.path)
+            text = Difference.from_command(Htmltotext, self.path, other.path)
             if text is not None:
                 difference.add_details([text])
         except RequiredToolNotFound as exc:  # noqa

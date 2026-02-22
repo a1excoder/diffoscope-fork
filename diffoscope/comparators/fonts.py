@@ -51,7 +51,7 @@ class TtfFile(File):
 
         for x in (Showttf, Ttx):
             try:
-                xs.append(Difference.from_operation(x, self.path, other.path))
+                xs.append(Difference.from_command(x, self.path, other.path))
             except RequiredToolNotFound as exc:
                 self.add_comment(exc.get_comment())
 

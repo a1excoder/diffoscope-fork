@@ -155,4 +155,4 @@ class HiFile(File):
             return True
 
     def compare_details(self, other, source=None):
-        return [Difference.from_operation(ShowIface, self.path, other.path)]
+        return [Difference.from_command(ShowIface, self.path, other.path)]

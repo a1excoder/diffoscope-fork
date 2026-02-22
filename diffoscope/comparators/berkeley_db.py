@@ -46,7 +46,7 @@ class BerkeleyDBFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 DbDump, self.path, other.path, source="Berkeley DB file"
             )
         ]

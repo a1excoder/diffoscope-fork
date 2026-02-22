@@ -65,7 +65,7 @@ class ArFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 ArSymbolTableDumper, self.path, other.path
             ),
             Difference.from_text_readers(

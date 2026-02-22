@@ -50,7 +50,7 @@ class Pe32PlusFile(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 Objdump, self.path, other.path, source="objdump"
             )
         ]

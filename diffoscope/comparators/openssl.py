@@ -41,7 +41,7 @@ class Pkcs7File(File):
 
     def compare_details(self, other, source=None):
         return [
-            Difference.from_operation(
+            Difference.from_command(
                 OpenSSLPKCS7,
                 self.path,
                 other.path,

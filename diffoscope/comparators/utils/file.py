@@ -300,7 +300,7 @@ class File(metaclass=abc.ABCMeta):
                 logger.debug(
                     "Cannot instantiate a %s; missing tool %s",
                     formatted_class,
-                    exc.operation,
+                    exc.command,
                 )
                 try:
                     infix = type(self).DESCRIPTION
@@ -601,7 +601,7 @@ class File(metaclass=abc.ABCMeta):
                 if difference is None:
                     return None
                 difference.add_comment(
-                    f"Error parsing output of `{e.operation}` for {e.object_class}"
+                    f"Error parsing output of `{e.command}` for {e.object_class}"
                 )
             except ContainerExtractionError as e:
                 difference = self.compare_bytes(other, source=source)

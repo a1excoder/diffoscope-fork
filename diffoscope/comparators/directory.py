@@ -173,7 +173,7 @@ def compare_meta(path1, path2):
     else:
         try:
             differences.append(
-                Difference.from_operation(Stat, path1, path2, short=True)
+                Difference.from_command(Stat, path1, path2, short=True)
             )
         except RequiredToolNotFound:
             logger.error("Unable to find 'stat'! Is PATH wrong?")
@@ -184,7 +184,7 @@ def compare_meta(path1, path2):
     if Config().extended_filesystem_attributes:
         try:
             differences.append(
-                Difference.from_operation(Getfacl, path1, path2, short=True)
+                Difference.from_command(Getfacl, path1, path2, short=True)
             )
         except RequiredToolNotFound:
             logger.info(
