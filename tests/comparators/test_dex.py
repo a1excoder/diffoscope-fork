@@ -33,7 +33,6 @@ from ..utils.tools import (
 
 from .test_java import javap_version
 
-
 dex1 = load_fixture("test1.dex")
 dex2 = load_fixture("test2.dex")
 

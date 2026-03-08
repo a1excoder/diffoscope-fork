@@ -24,7 +24,6 @@ from diffoscope.comparators.utils.specialize import specialize
 from ..utils.data import data, load_fixture, assert_diff
 from ..utils.nonexisting import assert_non_existing
 
-
 ascii1 = load_fixture("text_ascii1")
 ascii2 = load_fixture("text_ascii2")
 

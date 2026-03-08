@@ -27,7 +27,6 @@ from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 from ..utils.nonexisting import assert_non_existing
 
-
 asar1 = load_fixture("test1.asar")
 asar2 = load_fixture("test2.asar")
 

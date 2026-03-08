@@ -33,7 +33,6 @@ from .utils.container import Container
 from .decompile import DecompilableContainer
 from .utils.command import Command, our_check_output
 
-
 logger = logging.getLogger(__name__)
 
 

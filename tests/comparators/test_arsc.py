@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 
-
 arsc1 = load_fixture("resources1.arsc")
 arsc2 = load_fixture("resources2.arsc")
 

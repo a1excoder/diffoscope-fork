@@ -25,7 +25,6 @@ from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 from ..utils.nonexisting import assert_non_existing
 
-
 sqlite3db1 = load_fixture("test1.sqlite3")
 sqlite3db2 = load_fixture("test2.sqlite3")
 

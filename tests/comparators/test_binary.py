@@ -39,7 +39,6 @@ from ..utils.tools import (
     file_version_is_lt,
 )
 
-
 TEST_FILE1_PATH = data("binary1")
 TEST_FILE2_PATH = data("binary2")
 TEST_ASCII_PATH = data("text_ascii1")

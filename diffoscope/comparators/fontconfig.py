@@ -71,9 +71,7 @@ struct FcCache {{
     int             checksum = {checksum};  /* checksum of directory state */
     int64_t         checksum_nano = {checksum_nano};  /* checksum of directory state */
 }};
-""".format(
-        **kwargs
-    )
+""".format(**kwargs)
 
 
 def read_null_terminated_string(fileobj, offset=None):

@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist
 
-
 ttf1 = load_fixture("Samyak-Malayalam1.ttf")
 ttf2 = load_fixture("Samyak-Malayalam2.ttf")
 

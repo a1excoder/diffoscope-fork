@@ -29,7 +29,6 @@ from ..utils.data import load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist
 from .test_rlib import llvm_version
 
-
 obj1 = load_fixture("test1.macho")
 obj2 = load_fixture("test2.macho")
 

@@ -22,7 +22,6 @@ from diffoscope.comparators.sphinx import SphinxInventoryFile
 
 from ..utils.data import assert_diff, load_fixture
 
-
 inv1 = load_fixture("test1.inv")
 inv2 = load_fixture("test2.inv")
 

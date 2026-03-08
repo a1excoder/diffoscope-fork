@@ -29,7 +29,6 @@ from ..utils.tools import (
 )
 from ..utils.nonexisting import assert_non_existing
 
-
 pdf1 = load_fixture("test1.pdf")
 pdf2 = load_fixture("test2.pdf")
 pdf3 = load_fixture("test3.pdf")

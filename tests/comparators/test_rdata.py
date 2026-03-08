@@ -28,7 +28,6 @@ from diffoscope.comparators.rdata import RdbFile
 from ..utils.data import load_fixture, get_data, assert_diff
 from ..utils.tools import skip_unless_tools_exist, skip_unless_tool_is_at_least
 
-
 rdb1 = load_fixture("test1.rdb")
 rdb2 = load_fixture("test2.rdb")
 rdx1 = load_fixture("test1.rdx")

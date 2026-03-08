@@ -27,7 +27,6 @@ from diffoscope.progress import ProgressManager, StatusFD
 from .utils.tools import skip_unless_module_exists
 from .utils.versions import Version
 
-
 TEST_TAR1_PATH = os.path.join(os.path.dirname(__file__), "data", "test1.tar")
 TEST_TAR2_PATH = os.path.join(os.path.dirname(__file__), "data", "test2.tar")
 

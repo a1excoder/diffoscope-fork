@@ -36,7 +36,6 @@ from ..missing_file import MissingFile
 from .command import Command
 from .specialize import specialize
 
-
 logger = logging.getLogger(__name__)
 
 

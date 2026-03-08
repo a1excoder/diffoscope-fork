@@ -26,7 +26,6 @@ from diffoscope.comparators.gettext import MoFile
 from ..utils.data import data, load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist
 
-
 mo1 = load_fixture("test1.mo")
 mo2 = load_fixture("test2.mo")
 

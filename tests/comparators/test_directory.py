@@ -31,7 +31,6 @@ from diffoscope.config import Config
 
 from ..utils.data import data, get_data, assert_diff
 
-
 TEST_FILE1_PATH = data("text_ascii1")
 TEST_FILE2_PATH = data("text_ascii2")
 

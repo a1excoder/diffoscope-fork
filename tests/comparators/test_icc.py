@@ -28,7 +28,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, get_data, data
 from ..utils.tools import skip_unless_tools_exist, skip_unless_tool_is_at_least
 
-
 icc1 = load_fixture("test1.icc")
 icc2 = load_fixture("test2.icc")
 

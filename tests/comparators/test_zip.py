@@ -32,7 +32,6 @@ from ..utils.data import load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist, skip_unless_tool_is_at_least
 from ..utils.nonexisting import assert_non_existing
 
-
 zip1 = load_fixture("test1.zip")
 zip2 = load_fixture("test2.zip")
 zip3 = load_fixture("test3.zip")

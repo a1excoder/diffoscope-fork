@@ -25,7 +25,6 @@ from diffoscope.difference import Difference
 from .utils.file import File
 from .utils.command import Command
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -23,7 +23,6 @@ from diffoscope.comparators.git import GitIndexFile
 
 from ..utils.data import assert_diff, load_fixture
 
-
 git1 = load_fixture("test1.git-index")
 git2 = load_fixture("test2.git-index")
 

@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 
-
 # these were generated with:
 
 # echo 'public class Test { static public void Main () {} }' > test.cs

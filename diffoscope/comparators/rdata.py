@@ -29,7 +29,6 @@ import os.path
 import logging
 import binascii
 
-
 RDS_HEADERS = {
     binascii.a2b_hex("580a000000020003"),
     binascii.a2b_hex("580a000000030003"),

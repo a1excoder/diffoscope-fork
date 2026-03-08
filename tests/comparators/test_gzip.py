@@ -32,7 +32,6 @@ from diffoscope.comparators.utils.specialize import (
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_file_version_is_at_least
 
-
 gzip1 = load_fixture("test1.gz")
 gzip2 = load_fixture("test2.gz")
 gzip3 = load_fixture("debian-bug-876316-control.tar.gz")

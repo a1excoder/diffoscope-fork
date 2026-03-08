@@ -23,7 +23,6 @@ from diffoscope.comparators.html import HtmlFile
 from ..utils.data import assert_diff, load_fixture
 from ..utils.tools import skip_unless_tools_exist
 
-
 html1 = load_fixture("test1.html")
 html2 = load_fixture("test2.html")
 

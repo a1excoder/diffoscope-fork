@@ -27,7 +27,6 @@ from diffoscope.comparators.iso9660 import Iso9660File
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 
-
 iso1 = load_fixture("test1.iso")
 iso2 = load_fixture("test2.iso")
 

@@ -32,7 +32,6 @@ from ..utils.tools import (
     skip_unless_module_exists,
 )
 
-
 fuzzy_tar1 = load_fixture("fuzzy1.tar")
 fuzzy_tar2 = load_fixture("fuzzy2.tar")
 fuzzy_tar3 = load_fixture("fuzzy3.tar")

@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist, skip_unless_tool_is_between
 
-
 image1 = load_fixture("test1.jpg")
 image2 = load_fixture("test2.jpg")
 image1_meta = load_fixture("test1_meta.jpg")

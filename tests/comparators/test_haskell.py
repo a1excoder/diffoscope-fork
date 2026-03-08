@@ -24,7 +24,6 @@ from diffoscope.comparators.haskell import HiFile
 from ..utils.data import get_data, load_fixture, assert_diff
 from ..utils.tools import skip_unless_tools_exist
 
-
 haskell1 = load_fixture("test1.hi")
 haskell2 = load_fixture("test2.hi")
 

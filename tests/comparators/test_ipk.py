@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_file_version_is_at_least
 
-
 ipk1 = load_fixture("base-files_157-r45695_ar71xx.ipk")
 ipk2 = load_fixture("base-files_157-r45918_ar71xx.ipk")
 

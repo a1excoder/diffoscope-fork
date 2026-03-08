@@ -25,7 +25,6 @@ from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 from ..utils.nonexisting import assert_non_existing
 
-
 wasmmodule1 = load_fixture("hello1.wasm")
 wasmmodule2 = load_fixture("hello2.wasm")
 

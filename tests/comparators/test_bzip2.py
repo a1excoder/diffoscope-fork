@@ -28,7 +28,6 @@ from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 from ..utils.nonexisting import assert_non_existing
 
-
 bzip1 = load_fixture("test1.bz2")
 bzip2 = load_fixture("test2.bz2")
 

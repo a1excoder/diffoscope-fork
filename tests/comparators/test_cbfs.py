@@ -30,7 +30,6 @@ from ..utils.data import data, get_data
 from ..utils.tools import skip_unless_tools_exist
 from ..utils.nonexisting import assert_non_existing
 
-
 TEST_FILE1_PATH = data("text_ascii1")
 TEST_FILE2_PATH = data("text_ascii2")
 

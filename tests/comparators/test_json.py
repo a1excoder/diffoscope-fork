@@ -23,7 +23,6 @@ from diffoscope.comparators.json import JSONFile
 from ..utils.data import load_fixture, assert_diff
 from ..utils.nonexisting import assert_non_existing
 
-
 json1 = load_fixture("test1.json")
 json2 = load_fixture("test2.json")
 json3a = load_fixture("order1a.json")

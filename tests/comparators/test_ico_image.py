@@ -28,7 +28,6 @@ from ..utils.tools import (
 )
 from .test_jpeg_image import imagemagick_version
 
-
 image1 = load_fixture("test1.ico")
 image2 = load_fixture("test2.ico")
 image1_meta = load_fixture("test1_meta.ico")

@@ -41,7 +41,6 @@ from ..utils.tools import (
 )
 from .test_rlib import llvm_version
 
-
 obj1 = load_fixture("test1.o")
 obj2 = load_fixture("test2.o")
 ignore_readelf_errors1 = load_fixture("test1.debug")

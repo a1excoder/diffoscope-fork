@@ -26,7 +26,6 @@ import logging
 from .logging import line_eraser
 from .tools import python_module_missing
 
-
 logger = logging.getLogger(__name__)
 
 try:

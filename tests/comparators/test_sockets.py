@@ -93,8 +93,8 @@ def expected_results(endpoints):
 
 
 def test_sockets(endpoints, expected_results, sampletext):
-    (names, objects) = zip(*endpoints)
-    (sock1, sock2, pipe1, pipe2) = objects
+    names, objects = zip(*endpoints)
+    sock1, sock2, pipe1, pipe2 = objects
     (
         sock_text_diff,
         pipe_text_diff,

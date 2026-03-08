@@ -33,7 +33,6 @@ from ..utils.tools import (
 )
 from ..utils.data import load_fixture, get_data
 
-
 deb1 = load_fixture("test1.deb")
 deb2 = load_fixture("test2.deb")
 

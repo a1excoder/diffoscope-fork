@@ -26,7 +26,6 @@ from diffoscope.comparators.missing_file import MissingFile
 from ..utils.data import load_fixture, get_data
 from ..utils.tools import skip_unless_tools_exist
 
-
 javascript1 = load_fixture("test1.js")
 javascript2 = load_fixture("test2.js")
 

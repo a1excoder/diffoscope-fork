@@ -6,7 +6,6 @@ import sys
 
 from setuptools import setup, find_packages
 
-
 if sys.version_info < (3, 7):
     print("diffoscope requires at least python 3.7", file=sys.stderr)
     sys.exit(1)

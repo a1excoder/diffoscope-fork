@@ -31,7 +31,6 @@ from ..utils.tools import (
     skip_unless_tool_is_between,
 )
 
-
 class1 = load_fixture("Test1.class")
 class2 = load_fixture("Test2.class")
 

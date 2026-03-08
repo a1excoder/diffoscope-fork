@@ -34,7 +34,6 @@ from ..utils.tools import (
 from ..utils.nonexisting import assert_non_existing
 from ..utils.versions import Version
 
-
 rlib1 = load_fixture("test1.rlib")
 rlib2 = load_fixture("test2.rlib")
 
