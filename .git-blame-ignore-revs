@@ -1,3 +1,8 @@
+# initial black reformatting
 21d754620fa846485fec3f4f46e8bc9d4311d1ec
+# black 19.10b0
 75ea5c3970d6257cacd1a196a3c05622838de738
+# Don't skip string normalisation in Black
 5b8e075388b343a4fdc83548d51cdf9225a2c8b9
+# black 26.1.0
+3906fd7790c583228bae2175ffbdca5651812d17
