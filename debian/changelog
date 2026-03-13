@@ -1,8 +1,13 @@
-diffoscope (314) UNRELEASED; urgency=medium
+diffoscope (314) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Don't run "test_code_is_black_clean" test in autopkgtests.
+    (Closes: #1130402)
 
- -- Chris Lamb <lamby@debian.org>  Fri, 20 Feb 2026 08:54:34 -0800
+  [ Michael R. Crusoe ]
+  * Reformat using Black 26.1.0. (Closes: #1130073)
+
+ -- Chris Lamb <lamby@debian.org>  Fri, 13 Mar 2026 08:46:58 -0700
 
 diffoscope (313) unstable; urgency=medium
 
