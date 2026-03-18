@@ -96,7 +96,7 @@ class PGPContainer(Archive):
 
 class PgpFile(File):
     DESCRIPTION = "PGP signed/encrypted messages"
-    FILE_TYPE_RE = re.compile(r"^PGP message\b")
+    FILE_TYPE_RE = re.compile(r"^(PGP message|PGP compressed data)\b")
     CONTAINER_CLASSES = [PGPContainer]
     FALLBACK_FILE_EXTENSION_SUFFIX = {".pgp", ".asc", ".pub", ".sec", ".gpg"}
 
