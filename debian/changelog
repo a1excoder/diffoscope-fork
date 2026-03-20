@@ -1,8 +1,9 @@
-diffoscope (315) UNRELEASED; urgency=medium
+diffoscope (315) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Jelle van der Waa ]
+  * Adjust PGP file detection regex.
 
- -- Chris Lamb <lamby@debian.org>  Fri, 13 Mar 2026 08:49:19 -0700
+ -- Chris Lamb <lamby@debian.org>  Fri, 20 Mar 2026 10:44:59 -0700
 
 diffoscope (314) unstable; urgency=medium
 
