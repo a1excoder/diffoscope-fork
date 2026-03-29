@@ -91,6 +91,9 @@ def rlib_dis_expected_diff():
     if actual_ver >= "21.0":
         diff_file = "rlib_llvm_dis_expected_diff_21"
 
+    if actual_ver >= "22.0":
+        diff_file = "rlib_llvm_dis_expected_diff_22"
+
     return get_data(diff_file)
 
 
