@@ -99,4 +99,5 @@ deploy-pypi:
     - apt-get -q -y install --no-install-recommends twine python3-setuptools
     - python3 setup.py sdist
     - twine check dist/*
+    - echo $PYPI_ID_TOKEN | cut -d '.' -f2 | base64 -d | python -m json.tool
     - twine upload dist/* || true
