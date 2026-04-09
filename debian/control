@@ -70,7 +70,7 @@ Build-Depends:
  python3-defusedxml <!nocheck>,
  python3-distro <!nocheck>,
  python3-docutils,
- python3-guestfs <!nocheck> [amd64 arm64 loong64 riscv64 s390x],
+ python3-guestfs <!nocheck> [amd64 arm64 loong64 ppc64el riscv64 s390x],
  python3-h5py <!nocheck>,
  python3-jsondiff <!nocheck>,
  python3-libarchive-c,
