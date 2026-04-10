@@ -1,8 +1,13 @@
-diffoscope (317) UNRELEASED; urgency=medium
+diffoscope (317) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Limit python3-guestfs Build-Dependency to !i386. (Closes: #1132974)
+  * Try to fix PYPI_ID_TOKEN debugging.
 
- -- Chris Lamb <lamby@debian.org>  Thu, 02 Apr 2026 10:32:36 -0700
+  [ Holger Levsen ]
+  * Add ppc64el to the list of architectures for python3-guestfs.
+
+ -- Chris Lamb <lamby@debian.org>  Fri, 10 Apr 2026 11:38:56 -0400
 
 diffoscope (316) unstable; urgency=medium
 
