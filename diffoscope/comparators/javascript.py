@@ -17,6 +17,8 @@
 # You should have received a copy of the GNU General Public License
 # along with diffoscope.  If not, see <https://www.gnu.org/licenses/>.
 
+import re
+
 from diffoscope.tools import tool_required
 from diffoscope.difference import Difference
 
@@ -32,6 +34,7 @@ class JavaScriptBeautify(Command):
 
 class JavaScriptFile(File):
     DESCRIPTION = "JavaScript files"
+    FILE_TYPE_RE = re.compile(r"^JavaScript source\b|\btext\b")
     FILE_EXTENSION_SUFFIX = {".js"}
 
     def compare_details(self, other, source=None):
@@ -40,3 +43,9 @@ class JavaScriptFile(File):
                 JavaScriptBeautify, self.path, other.path
             )
         ]
+
+
+class ReactNativeJavaScriptFile(JavaScriptFile):
+    DESCRIPTION = "React Native minified JavaScript files"
+    FILE_TYPE_RE = re.compile(r"^React Native minified JavaScript\b")
+    FILE_EXTENSION_SUFFIX = {".bundle", ".jsbundle"}

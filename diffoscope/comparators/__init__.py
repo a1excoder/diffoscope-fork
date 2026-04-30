@@ -48,6 +48,7 @@ class ComparatorManager:
         ("binwalk.BinwalkFile",),
         ("ps.PsFile",),
         ("javascript.JavaScriptFile",),
+        ("javascript.ReactNativeJavaScriptFile",),
         ("json.JSONFile",),
         ("xml.XMLFile",),
         ("xmlb.XMLBFile",),
