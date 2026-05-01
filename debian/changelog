@@ -1,8 +1,13 @@
-diffoscope (318) UNRELEASED; urgency=medium
+diffoscope (318) unstable; urgency=medium
 
-  * WIP (generated upon release).
+  [ Chris Lamb ]
+  * Upload to test PyPI integration.
+  * Bump Standards-Version to 4.7.4.
 
- -- Chris Lamb <lamby@debian.org>  Fri, 10 Apr 2026 11:41:42 -0400
+  [ Manuel Jacob ]
+  * Remove a misleading comment.
+
+ -- Chris Lamb <lamby@debian.org>  Fri, 01 May 2026 13:10:41 -0700
 
 diffoscope (317) unstable; urgency=medium
 
