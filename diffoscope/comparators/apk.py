@@ -25,6 +25,7 @@ import os.path
 import logging
 import itertools
 import subprocess
+import io
 
 from diffoscope.difference import Difference
 from diffoscope.exc import RequiredToolNotFound
@@ -46,10 +47,16 @@ from .missing_file import MissingFile
 logger = logging.getLogger(__name__)
 
 try:
-    import androguard
+    import apksigtool
 except ImportError:
-    python_module_missing("androguard")
-    androguard = None
+    python_module_missing("apksigtool")
+    apksigtool = None
+
+    try:
+        import androguard
+    except ImportError:
+        python_module_missing("androguard")
+        androguard = None
 
 
 class ApkContainer(Archive):
@@ -265,17 +272,31 @@ class ApkFile(ZipFileBase):
             # Don't require apksigner
             self.add_comment(exc.get_comment())
 
-        if androguard is None:
+        if apksigtool is None:
             self.add_comment(
-                "'androguard' Python package not installed; cannot extract V2 signing keys."
+                "'apksigtool' Python package not installed; cannot parse APK Signing Block."
             )
+            if androguard is None:
+                self.add_comment(
+                    "'androguard' Python package not installed; cannot extract V2 signing keys."
+                )
+            else:
+                x = Difference.from_text_readers(
+                    get_v2_signing_keys(self.path),
+                    get_v2_signing_keys(other.path),
+                    self.path,
+                    other.path,
+                    source="APK Signing Block (androguard)",
+                )
+                if x is not None:
+                    differences.insert(0, x)
         else:
-            x = Difference.from_text_readers(
-                get_v2_signing_keys(self.path),
-                get_v2_signing_keys(other.path),
+            x = Difference.from_text(
+                get_apk_signing_block_parsed(self.path),
+                get_apk_signing_block_parsed(other.path),
                 self.path,
                 other.path,
-                source="APK Signing Block",
+                source="APK Signing Block (apksigtool)",
             )
             if x is not None:
                 differences.insert(0, x)
@@ -317,6 +338,21 @@ class ApkFile(ZipFileBase):
 
         self._disable_container_compare = True
         other._disable_container_compare = True
+
+
+def get_apk_signing_block_parsed(path):
+    output = io.StringIO()
+
+    try:
+        _, data = apksigtool.extract_v2_sig(path)
+        blk = apksigtool.parse_apk_signing_block(data)
+        apksigtool.show_parse_tree(
+            blk, apkfile=path, file=output, verbose=True, wrap=True
+        )
+    except Exception:
+        return ""
+
+    return output.getvalue()
 
 
 def get_v2_signing_keys(path):
