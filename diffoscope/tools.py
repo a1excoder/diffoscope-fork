@@ -27,6 +27,7 @@ except ImportError:
     distro = None
 
 from .profiling import profile
+from .excludes import operation_excluded
 from .external_tools import EXTERNAL_TOOLS, REMAPPED_TOOL_NAMES, GNU_TOOL_NAMES
 
 # The output of --help and --list-tools will use the order of this dict.
@@ -100,6 +101,9 @@ def tool_prepend_prefix(prefix, *tools):
 
 
 def tool_check_installed(command):
+    if operation_excluded(command):
+        return False
+
     if (
         command == get_tool_name(command)
         and not os_is_gnu()
@@ -116,7 +120,7 @@ def tool_required(command):
     """
     Decorator that checks if the specified tool is installed
     """
-    from .exc import RequiredToolNotFound
+    from .exc import RequiredToolNotFound, RequiredToolExcluded
 
     if not hasattr(tool_required, "all"):
         tool_required.all = set()
@@ -134,8 +138,12 @@ def tool_required(command):
             This ensures that any os.environ['PATH'] modifications are
             performed prior to the `find_executable` tests.
             """
-            if not tool_check_installed(command):
-                raise RequiredToolNotFound(command)
+            check = tool_check_installed(command)
+            if not check:
+                if check is None:
+                    raise RequiredToolNotFound(command)
+                else:
+                    raise RequiredToolExcluded(command)
 
             with profile("command", command):
                 return fn(*args, **kwargs)
