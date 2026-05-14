@@ -253,6 +253,7 @@ class ObjdumpDisassembleSection(ObjdumpSection):
         # objdump can get the debugging information from the elf or from the
         # stripped symbols file specified in the .gnu_debuglink section
         return [
+            "-Mintel",
             "--line-numbers",
             "--disassemble",
             "--demangle",
