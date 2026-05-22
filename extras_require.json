@@ -16,6 +16,7 @@
     "pypdf",
     "pyxattr",
     "rpm-python",
-    "tlsh"
+    "tlsh",
+    "zstandard"
   ]
 }

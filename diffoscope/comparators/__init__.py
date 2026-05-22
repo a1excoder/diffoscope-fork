@@ -73,6 +73,7 @@ class ComparatorManager:
         ("rust.RustObjectFile",),
         ("ffprobe.FfprobeFile",),
         ("gnumeric.GnumericFile",),
+        ("alpine_apk.AlpineApkFile",),
         ("gzip.GzipFile",),
         ("sevenz.SevenZFile",),
         ("haskell.HiFile",),
