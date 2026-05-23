@@ -186,9 +186,59 @@ def test_decompress_outer_deflate():
     assert inner[:4] == b"ADB."
 
 
+def test_decompress_outer_cspec_uncompressed():
+    # ADBc with alg=0 (ADB_COMP_NONE) is a valid uncompressed body, per
+    # apk-tools' adb_comp.c — make sure we don't reject it.
+    raw = _build_v3_apk(compress=False)
+    assert raw[:4] == b"ADB."
+    cspec = b"ADBc" + b"\x00\x01" + raw[4:]
+    inner = _decompress_outer(cspec)
+    assert inner[:4] == b"ADB."
+
+
+def test_decompress_outer_cspec_zstd():
+    # ADBc with alg=2 (zstd). Use whichever backend the test environment
+    # has; skip if neither is available.
+    from diffoscope.comparators import alpine_apk
+
+    if alpine_apk.zstandard is not None:
+        compress = alpine_apk.zstandard.ZstdCompressor().compress
+    elif alpine_apk._stdlib_zstd is not None:
+        compress = alpine_apk._stdlib_zstd.compress
+    else:
+        pytest.skip("no zstd backend available (need 'zstandard' or Python 3.14+)")
+
+    raw = _build_v3_apk(compress=False)
+    payload = compress(raw[4:])
+    cspec = b"ADBc" + b"\x02\x00" + payload
+    inner = _decompress_outer(cspec)
+    assert inner[:4] == b"ADB."
+
+
+def test_decompress_outer_cspec_zstd_via_stdlib(monkeypatch):
+    # Pin the test to the stdlib fallback path even when 'zstandard' is
+    # installed, so both backends stay exercised.
+    from diffoscope.comparators import alpine_apk
+
+    if alpine_apk._stdlib_zstd is None:
+        pytest.skip("stdlib 'compression.zstd' not available (needs Python 3.14+)")
+    monkeypatch.setattr(alpine_apk, "zstandard", None)
+
+    raw = _build_v3_apk(compress=False)
+    payload = alpine_apk._stdlib_zstd.compress(raw[4:])
+    cspec = b"ADBc" + b"\x02\x00" + payload
+    inner = alpine_apk._decompress_outer(cspec)
+    assert inner[:4] == b"ADB."
+
+
 def test_decompress_outer_rejects_non_adb():
     with pytest.raises(_AdbError):
         _decompress_outer(b"\x1f\x8bnot-an-apk")
+
+
+def test_decompress_outer_rejects_unknown_compression():
+    with pytest.raises(_AdbError):
+        _decompress_outer(b"ADBc" + b"\x7f\x00" + b"junk")
 
 
 # --- parser & renderer ----------------------------------------------------

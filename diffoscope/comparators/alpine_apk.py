@@ -69,8 +69,17 @@ logger = logging.getLogger(__name__)
 try:
     import zstandard
 except ImportError:
-    python_module_missing("zstandard")
     zstandard = None
+
+# Python 3.14+ ships a zstd module in the stdlib (PEP 784); used as a
+# fallback so users on a stdlib-only install can still read zstd packages.
+try:
+    from compression import zstd as _stdlib_zstd
+except ImportError:
+    _stdlib_zstd = None
+
+if zstandard is None and _stdlib_zstd is None:
+    python_module_missing("zstandard")
 
 
 # Outer compression envelope.
@@ -202,15 +211,22 @@ def _decompress_outer(data):
             raise _AdbError("truncated ADBc header")
         alg, _level = rest[0], rest[1]
         payload = rest[2:]
+        # alg 0 (ADB_COMP_NONE) means the body is uncompressed, matching
+        # apk-tools' adb_comp.c — bare ADBc{alg=0} is valid input.
+        if alg == 0:
+            return payload
         if alg == 1:
             return zlib.decompress(payload, -15)
         if alg == 2:
-            if zstandard is None:
-                raise _AdbError(
-                    "zstd-compressed ADB stream but the 'zstandard' Python "
-                    "module is not installed"
-                )
-            return zstandard.ZstdDecompressor().decompress(payload)
+            if zstandard is not None:
+                return zstandard.ZstdDecompressor().decompress(payload)
+            if _stdlib_zstd is not None:
+                return _stdlib_zstd.decompress(payload)
+            raise _AdbError(
+                "zstd-compressed ADB stream but no zstd backend is "
+                "available (install the 'zstandard' module, or use "
+                "Python 3.14+)"
+            )
         raise _AdbError(f"unknown ADB compression algorithm {alg}")
     raise _AdbError(f"unrecognised ADB outer magic {magic!r}")
 
